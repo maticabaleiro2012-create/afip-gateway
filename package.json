@@ -1,0 +1,11 @@
+{
+  "name": "afip-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@afipsdk/afip.js": "^1.2.2"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
