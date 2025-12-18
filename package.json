@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@afipsdk/afip.js": "^1.2.2"
+    "@afipsdk/afip.js": "0.7.8"
   },
   "scripts": {
     "start": "node server.js"
