@@ -17,15 +17,15 @@ function readPem(envKey, fallbackPath){
 
 const certPath = process.env.AFIP_CERT_PATH || path.join(__dirname, 'afip_cert.crt');
 const keyPath = process.env.AFIP_KEY_PATH || path.join(__dirname, 'afip_private_key.pem');
-const cert = readPem('AFIP_CERT', certPath);
-const key = readPem('AFIP_KEY', keyPath);
 
-if (!cert || !key) {
-  console.error('Missing AFIP cert or key. Set AFIP_CERT/AFIP_KEY env vars or provide files in afip-config/.');
-  process.exit(1);
-}
-
-const afip = new Afip({ CUIT, cert, key, production: IS_PROD });
+// En la version 0.7.8, hay que pasarle el PATH del archivo, no el contenido del buffer
+// Si estamos en Render, los archivos existen en disco porque los copiamos en el Dockerfile
+const afip = new Afip({ 
+  CUIT, 
+  cert: certPath, 
+  key: keyPath, 
+  production: IS_PROD 
+});
 
 function json(res, status, body){
   res.writeHead(status, {
