@@ -142,4 +142,3 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, () => {
   console.log(`AFIP gateway listening on port ${PORT} (pv ${PTO_VTA}, env ${IS_PROD ? 'prod' : 'homo'})`);
 });
-
