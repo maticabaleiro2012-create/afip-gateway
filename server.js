@@ -170,8 +170,13 @@ async function handleEmit(body) {
   const fecha = moment().format('YYYYMMDD');
 
   const req = {
+    Auth: auth,
     FeCAEReq: {
-      Auth: auth,
+      FeCabReq: {
+        CantReg: 1,
+        PtoVta: PTO_VTA,
+        CbteTipo: cbteTipo
+      },
       FeDetReq: {
         FECAEDetRequest: {
           Concepto: 2, // Servicios
