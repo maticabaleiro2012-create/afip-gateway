@@ -2,7 +2,7 @@ const http = require('http');
 const { URL } = require('url');
 const fs = require('fs');
 const path = require('path');
-const { Afip } = require('@afipsdk/afip.js');
+const Afip = require('@afipsdk/afip.js');
 
 const PORT = Number(process.env.PORT || 8788);
 const TOKEN = process.env.AFIP_GATEWAY_TOKEN || '';
@@ -142,3 +142,4 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, () => {
   console.log(`AFIP gateway listening on port ${PORT} (pv ${PTO_VTA}, env ${IS_PROD ? 'prod' : 'homo'})`);
 });
+
